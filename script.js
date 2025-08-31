@@ -148,7 +148,7 @@ function initMusicPlayer() {
     
     // 创建音频元素
     const audio = new Audio();
-    audio.src = 'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav'; // 使用稳定的音频文件链接
+    audio.src = 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'; // 使用示例音乐文件链接
     
     // 播放/暂停按钮点击事件
     playBtn.addEventListener('click', function() {
