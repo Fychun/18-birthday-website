@@ -1,0 +1,663 @@
+/* 基础样式 */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Ma+Shan+Zheng&display=swap');
+
+:root {
+    --primary-color: #e0bfb8;
+    --secondary-color: #d4a59a;
+    --accent-color: #b07d62;
+    --text-color: #2a1a1a;
+    --light-color: #fff;
+    --background-color: #fadadd;
+    --card-background: rgba(255, 255, 255, 0.9);
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Ma Shan Zheng', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-image: linear-gradient(45deg, #ffefef 25%, transparent 25%, transparent 75%, #ffefef 75%, #ffefef), 
+                      linear-gradient(45deg, #ffefef 25%, transparent 25%, transparent 75%, #ffefef 75%, #ffefef);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    overflow-x: hidden;
+}
+
+/* 锁屏游戏 */
+.lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(224, 191, 184, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.lock-container {
+    background-color: var(--light-color);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.lock-title {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.lock-message {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.lock-question {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.lock-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.lock-option {
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.lock-option:hover {
+    background-color: #e0e0e0;
+}
+
+.lock-option.selected {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+}
+
+.lock-submit {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+.lock-submit:hover {
+    background-color: #ff4b8a;
+}
+
+.lock-hint {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.container {
+    max-width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+/* 头部样式 */
+header {
+    background: linear-gradient(135deg, #e0bfb8, #d4a59a);
+    color: var(--light-color);
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="3" fill="rgba(255,255,255,0.3)"/></svg>');
+    background-size: 30px 30px;
+    z-index: 0;
+    animation: float 15s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.birthday-date {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* 卡片样式 */
+.card {
+    background: var(--card-background);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+.card h3 i {
+    margin-right: 10px;
+}
+
+/* 祝福卡片 */
+.wishes .wish-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.wishes .wish-content p {
+    margin-bottom: 15px;
+}
+
+/* 音乐播放器 */
+.music-player {
+    background: linear-gradient(to right, #e0bfb8, #d4a59a);
+}
+
+.player-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.song-info {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--light-color);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+#play-btn {
+    background: var(--light-color);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0;
+    background: var(--light-color);
+    border-radius: 5px;
+}
+
+/* 日记部分 */
+.diary-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.diary-entries {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+}
+
+.diary-entry {
+    padding: 10px;
+    margin-bottom: 10px;
+    background: var(--light-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.diary-entry .date {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.diary-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#diary-input {
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    resize: none;
+    height: 100px;
+    margin-bottom: 10px;
+    font-family: inherit;
+}
+
+#save-diary {
+    background: var(--primary-color);
+    color: var(--light-color);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#save-diary:hover {
+    background: #ff4b8a;
+}
+
+/* 游戏部分 */
+.game-container {
+    text-align: center;
+}
+
+.game-description {
+    margin-bottom: 15px;
+}
+
+#start-game {
+    background: var(--accent-color);
+    color: var(--light-color);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+}
+
+#start-game:hover {
+    background: #4ab38e;
+}
+
+.memory-game-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    height: 80px;
+    background: var(--secondary-color);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--light-color);
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.memory-card.flipped {
+    transform: rotateY(180deg);
+    background: var(--light-color);
+    color: var(--secondary-color);
+}
+
+.memory-card.matched {
+    background: var(--accent-color);
+    color: var(--light-color);
+}
+
+/* 舞蹈元素 */
+.dancing-elements {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 金色泡泡背景 */
+.bubble-background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: auto;
+    z-index: -2;
+    overflow: hidden;
+}
+
+/* 金色泡泡样式 */
+.bubble {
+    background: radial-gradient(circle, #ffd700 30%, rgba(255, 215, 0, 0.3) 70%);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4);
+}
+
+.bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 60px rgba(255, 215, 0, 0.6);
+}
+
+.bubble-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #2a1a1a;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    width: 80%;
+}
+
+.bubble.show-text .bubble-text {
+    opacity: 1;
+}
+
+.bubble.show-text {
+    transform: scale(1.5);
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.bubble-close {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: #2a1a1a;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.bubble.show-text .bubble-close {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.dancer {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+}
+
+.dancer1 {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23ff6b9d" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12A1.5,1.5 0 0,1 12,10.5Z"/></svg>');
+    top: 20%;
+    left: 10%;
+    animation: dance1 20s infinite alternate;
+}
+
+.dancer2 {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%239d65c9" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12A1.5,1.5 0 0,1 12,10.5Z"/></svg>');
+    top: 50%;
+    right: 15%;
+    animation: dance2 25s infinite alternate;
+}
+
+.dancer3 {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%235cd3a8" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12A1.5,1.5 0 0,1 12,10.5Z"/></svg>');
+    bottom: 20%;
+    left: 30%;
+    animation: dance3 15s infinite alternate;
+}
+
+@keyframes dance1 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(100px, 50px) rotate(90deg); }
+    50% { transform: translate(200px, 0) rotate(180deg); }
+    75% { transform: translate(100px, -50px) rotate(270deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes dance2 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(-100px, 80px) rotate(120deg); }
+    66% { transform: translate(-50px, 150px) rotate(240deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes dance3 {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    50% { transform: translate(150px, -70px) rotate(180deg) scale(1.2); }
+    100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+    color: #888;
+}
+
+footer .fa-heart {
+    color: var(--primary-color);
+}
+
+/* 响应式设计 */
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .main-content {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .card {
+        margin-bottom: 0;
+    }
+    
+    .wishes, .diary {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 767px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .memory-game-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 重置按钮样式 */
+.reset-btn {
+    background-color: var(--accent-color);
+    color: var(--light-color);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.reset-btn:hover {
+    background-color: #4ab38e;
+}
+
+/* 重置模态框样式 */
+.reset-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.reset-modal-content {
+    background-color: var(--light-color);
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.reset-close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.reset-close:hover,
+.reset-close:focus {
+    color: var(--text-color);
+}
+
+.reset-modal-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#reset-password {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+#reset-password:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+#confirm-reset {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#confirm-reset:hover {
+    background-color: #ff4b8a;
+}
+
+#reset-message {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    min-height: 20px;
+}
