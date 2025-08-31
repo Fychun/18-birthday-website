@@ -144,28 +144,47 @@ function initLockScreen() {
 function initMusicPlayer() {
     const playBtn = document.getElementById('play-btn');
     const progressBar = document.querySelector('.progress');
+    const songInfo = document.querySelector('.song-info');
     let isPlaying = false;
     
     // 创建音频元素
     const audio = new Audio();
-    audio.src = 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'; // 使用示例音乐文件链接
+    
+    // 使用多个音频源作为备选
+    const audioSources = [
+        'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav',
+        'data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT'
+    ];
+    
+    let currentSourceIndex = 0;
+    audio.src = audioSources[currentSourceIndex];
+    audio.volume = 0.7;
     
     // 播放/暂停按钮点击事件
     playBtn.addEventListener('click', function() {
         if (isPlaying) {
             audio.pause();
             playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            isPlaying = false;
         } else {
-            audio.play();
-            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            audio.play().then(() => {
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                isPlaying = true;
+            }).catch(error => {
+                console.log("音频播放失败：", error);
+                songInfo.textContent = "音乐播放失败，请检查网络";
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                isPlaying = false;
+            });
         }
-        isPlaying = !isPlaying;
     });
     
     // 更新进度条
     audio.addEventListener('timeupdate', function() {
-        const progress = (audio.currentTime / audio.duration) * 100;
-        progressBar.style.width = progress + '%';
+        if (audio.duration) {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = progress + '%';
+        }
     });
     
     // 音乐结束后重置
@@ -174,6 +193,28 @@ function initMusicPlayer() {
         playBtn.innerHTML = '<i class="fas fa-play"></i>';
         isPlaying = false;
     });
+    
+    // 音频加载错误处理
+    audio.addEventListener('error', function() {
+        console.log("音频加载失败，尝试下一个源");
+        currentSourceIndex++;
+        if (currentSourceIndex < audioSources.length) {
+            audio.src = audioSources[currentSourceIndex];
+            audio.load();
+        } else {
+            songInfo.textContent = "音乐加载失败，请检查网络";
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            isPlaying = false;
+        }
+    });
+    
+    // 音频可以播放时的处理
+    audio.addEventListener('canplay', function() {
+        songInfo.textContent = "I guess Peter Pan was right";
+    });
+    
+    // 预加载音频
+    audio.load();
 }
 
 // 日记功能
